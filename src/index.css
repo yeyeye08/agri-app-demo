@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-sand-100 text-brand-900 antialiased;
+  font-feature-settings: "kern";
+}
+
+/* 大字模式 */
+html.large-font {
+  font-size: 19px;
+}
+
+html.large-font .text-xs { font-size: 0.9rem !important; }
+html.large-font .text-sm { font-size: 1rem !important; }
+html.large-font .text-base { font-size: 1.125rem !important; }
+html.large-font .text-lg { font-size: 1.35rem !important; }
+html.large-font .text-xl { font-size: 1.6rem !important; }
+html.large-font .text-2xl { font-size: 1.9rem !important; }
+html.large-font .text-3xl { font-size: 2.3rem !important; }
+html.large-font .text-4xl { font-size: 2.8rem !important; }
+
+html.large-font .btn,
+html.large-font button {
+  min-height: 56px;
+}
+
+html.large-font .card-pad {
+  padding: 1.5rem;
+}
+
+html.large-font .leading-relaxed {
+  line-height: 1.8;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c7d2cb; border-radius: 999px; }
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl border border-sand-200 shadow-card;
+  }
+  .card-pad {
+    @apply card p-4 sm:p-5;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-medium;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-semibold transition active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none min-h-[48px];
+  }
+  .btn-lg {
+    @apply btn px-6 py-4 text-lg min-h-[56px];
+  }
+  .btn-brand { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+  .btn-ghost { @apply btn bg-white text-brand-700 border border-sand-200 hover:bg-sand-50; }
+  .btn-soft { @apply btn bg-brand-50 text-brand-700 hover:bg-brand-100; }
+  .btn-danger { @apply btn bg-risk text-white hover:bg-red-700; }
+  .btn-warn { @apply btn bg-warn text-white hover:bg-amber-600; }
+  .input {
+    @apply w-full rounded-xl border border-sand-200 bg-white px-4 py-3 text-base text-brand-800
+           outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100 transition min-h-[48px];
+  }
+  .num-big {
+    @apply text-3xl sm:text-4xl font-bold tracking-tight;
+  }
+}
+
+/* 简单入场动画 */
+@keyframes pop-in {
+  0% { opacity: 0; transform: translateY(6px) scale(0.99); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-pop { animation: pop-in 0.25s ease-out both; }
+
+/* toast 滑入 */
+@keyframes toast-in {
+  0% { opacity: 0; transform: translateX(20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+.animate-toast { animation: toast-in 0.25s ease-out both; }
+
+/* 麦克风按钮呼吸效果 */
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(47,91,61,0.4); }
+  50% { box-shadow: 0 0 0 20px rgba(47,91,61,0); }
+}
+.mic-pulse { animation: mic-pulse 2s ease-in-out infinite; }
+
+@keyframes mic-recording {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(210,59,59,0.5); transform: scale(1); }
+  50% { box-shadow: 0 0 0 30px rgba(210,59,59,0); transform: scale(1.05); }
+}
+.mic-recording { animation: mic-recording 1s ease-in-out infinite; }
+
+/* 隐藏滚动条但保留功能 */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
