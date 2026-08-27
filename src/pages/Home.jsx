@@ -55,7 +55,7 @@ export default function Home() {
         className="w-full card-pad bg-gradient-to-br from-brand-600 to-brand-700 text-white border-0 mb-6 flex items-center justify-between"
       >
         <div className="text-left">
-          <p className="text-xl font-bold">🎙 按住说话，问小智</p>
+          <p className="text-xl font-bold">🎙 按住说话，问晓香农</p>
           <p className="text-white/80 mt-1 text-base">"明天会不会下雨？"</p>
           <p className="text-white/80 text-base">"辣椒今天多少钱？"</p>
         </div>

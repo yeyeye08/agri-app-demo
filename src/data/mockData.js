@@ -8,6 +8,56 @@ export const userInfo = {
   location: '湖南省·长沙市·长沙县',
   locationShort: '湖南长沙',
   crops: ['辣椒'],
+  altitude: 128, // 当前海拔（米）
+  altitudeZone: 'low', // low: <300m, mid: 300-800m, high: >800m
+}
+
+// ==================== 海拔区间与农事建议 ====================
+export const altitudeZones = {
+  low: {
+    name: '低海拔丘陵',
+    range: '<300米',
+    desc: '洞庭湖平原及低丘地区',
+    suitableCrops: ['水稻', '蔬菜', '柑橘', '油菜'],
+    advice: [
+      '注意夏季高温热害',
+      '平原低洼田块注意排涝',
+      '适合双季稻种植',
+    ]
+  },
+  mid: {
+    name: '中海拔山区',
+    range: '300-800米',
+    desc: '湘中、湘西丘陵山地',
+    suitableCrops: ['茶叶', '辣椒', '烤烟', '猕猴桃'],
+    advice: [
+      '昼夜温差大，作物品质好',
+      '注意春季倒春寒',
+      '适合名优茶、高山蔬菜种植',
+    ]
+  },
+  high: {
+    name: '高海拔山区',
+    range: '>800米',
+    desc: '湘西、湘南高海拔山区',
+    suitableCrops: ['中药材', '高山蔬菜', '烤烟', '反季节蔬菜'],
+    advice: [
+      '❄️ 注意秋季早霜和春季晚霜',
+      '作物生育期更长，选择早熟品种',
+      '冬季注意果树、幼苗防冻',
+    ]
+  }
+}
+
+export function getAltitudeZone(alt) {
+  if (alt < 300) return 'low'
+  if (alt < 800) return 'mid'
+  return 'high'
+}
+
+export function getAltitudeAdvice(alt) {
+  const zone = getAltitudeZone(alt)
+  return altitudeZones[zone]
 }
 
 // ==================== 天气 ====================

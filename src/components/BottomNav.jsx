@@ -5,7 +5,7 @@ const tabs = [
   { to: '/market', label: '市场', emoji: '💰' },
   { to: '/news', label: '资讯', emoji: '📰' },
   { to: '/plant', label: '种植', emoji: '🌱' },
-  { to: '/ai', label: '小智', emoji: '🎙', highlight: true },
+  { to: '/ai', label: '助手', emoji: '🎙', highlight: true },
 ]
 
 export default function BottomNav() {

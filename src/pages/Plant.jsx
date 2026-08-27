@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react'
-import { MapPin, Camera, Volume2, X, ChevronRight, CheckCircle2, AlertTriangle, Upload } from 'lucide-react'
-import { cropRecommendations, aiRecognitionResult, userInfo } from '../data/mockData'
+import { MapPin, Camera, Volume2, X, ChevronRight, CheckCircle2, AlertTriangle, Upload, Mountain } from 'lucide-react'
+import { cropRecommendations, aiRecognitionResult, userInfo, getAltitudeAdvice } from '../data/mockData'
 import { speak, stopSpeak } from '../utils/speech'
 
 export default function Plant() {
@@ -11,6 +11,25 @@ export default function Plant() {
   const [recognitionResult, setRecognitionResult] = useState(null)
   const [speakingSteps, setSpeakingSteps] = useState(false)
   const fileInputRef = useRef(null)
+
+  const altitudeInfo = getAltitudeAdvice(userInfo.altitude)
+
+  // 根据海拔调整作物适合度
+  const getAdjustedRecommendations = () => {
+    return cropRecommendations.map(crop => {
+      let adjustedScore = crop.score
+      const zone = altitudeInfo
+      // 高海拔适合：茶叶加分；低海拔适合：水稻加分；中海拔适合：辣椒加分
+      if (zone.suitableCrops.includes(crop.name)) {
+        adjustedScore = Math.min(99, adjustedScore + 3)
+      } else if (userInfo.altitude > 800 && crop.name === '水稻') {
+        adjustedScore = Math.max(60, adjustedScore - 10) // 高海拔种水稻扣分
+      }
+      return { ...crop, adjustedScore }
+    }).sort((a, b) => b.adjustedScore - a.adjustedScore)
+  }
+
+  const adjustedCrops = getAdjustedRecommendations()
 
   const handleUseLocation = () => {
     setLocationSet(true)
@@ -74,7 +93,7 @@ export default function Plant() {
         className="w-full card-pad bg-gradient-to-r from-brand-600 to-brand-700 text-white border-0 mb-6 flex items-center justify-between"
       >
         <div className="text-left">
-          <p className="text-xl font-bold">📸 拍一拍，问小智</p>
+          <p className="text-xl font-bold">📸 拍一拍，问晓香农</p>
           <p className="text-white/80 mt-1 text-base">作物病害、缺素问题一拍就知道</p>
         </div>
         <div className="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center">
@@ -94,16 +113,20 @@ export default function Plant() {
         </div>
       ) : (
         <>
-          <div className="flex items-center gap-2 mb-4 text-base text-brand-700">
+          <div className="flex items-center gap-2 mb-3 text-base text-brand-700">
             <MapPin className="w-5 h-5" />
             <span>当前位置：{userInfo.location}</span>
             <CheckCircle2 className="w-5 h-5 text-ok" />
+          </div>
+          <div className="flex items-center gap-2 mb-4 text-sm text-gray-600">
+            <Mountain className="w-4 h-4" />
+            <span>海拔 {userInfo.altitude} 米 · {altitudeInfo.name}</span>
           </div>
 
           {/* 推荐作物列表 */}
           <h2 className="text-lg font-bold text-brand-800 mb-3">为您推荐种植</h2>
           <div className="space-y-4 mb-6">
-            {cropRecommendations.map((crop) => (
+            {adjustedCrops.map((crop) => (
               <div
                 key={crop.id}
                 className="card-pad cursor-pointer hover:border-brand-300 transition"
@@ -114,8 +137,8 @@ export default function Plant() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
                       <h3 className="text-xl font-bold">{crop.name}</h3>
-                      <div className={`text-right ${getScoreBg(crop.score)} px-3 py-1 rounded-xl`}>
-                        <span className={`text-2xl font-bold ${getScoreColor(crop.score)}`}>{crop.score}%</span>
+                      <div className={`text-right ${getScoreBg(crop.adjustedScore)} px-3 py-1 rounded-xl`}>
+                        <span className={`text-2xl font-bold ${getScoreColor(crop.adjustedScore)}`}>{crop.adjustedScore}%</span>
                         <p className="text-xs text-gray-500">适合度</p>
                       </div>
                     </div>
@@ -188,7 +211,7 @@ export default function Plant() {
         <div className="fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" onClick={() => { setShowRecognition(false); setRecognitionResult(null); setRecognizing(false); }}>
           <div className="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 max-h-[90vh] overflow-y-auto animate-pop" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-bold">📸 拍一拍，问小智</h2>
+              <h2 className="text-xl font-bold">📸 拍一拍，问晓香农</h2>
               <button
                 onClick={() => { setShowRecognition(false); setRecognitionResult(null); setRecognizing(false); }}
                 className="w-10 h-10 flex items-center justify-center rounded-full bg-sand-100"

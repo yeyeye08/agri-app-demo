@@ -107,3 +107,16 @@ html.large-font .leading-relaxed {
 /* 隐藏滚动条但保留功能 */
 .hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* PWA 离线/安装提示栏时的顶部间距 */
+.has-status-bar {
+  padding-top: 44px;
+}
+
+/* 安全区域适配（iPhone 刘海屏等） */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}

@@ -144,7 +144,7 @@ export default function AIAssistant() {
     <div className="text-white min-h-full">
       {/* 简单顶部标题 */}
       <div className="px-4 pt-4 pb-2">
-        <h1 className="text-2xl font-bold text-center">🎙 田小智</h1>
+        <h1 className="text-2xl font-bold text-center">🎙 晓香农</h1>
         <p className="text-center text-white/70 mt-1">您的农业智能助手</p>
       </div>
 
@@ -167,7 +167,7 @@ export default function AIAssistant() {
           {processing && (
             <div>
               <div className="w-16 h-16 border-4 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-4"></div>
-              <p className="text-xl text-white/90">小智正在思考...</p>
+              <p className="text-xl text-white/90">晓香农正在思考...</p>
             </div>
           )}
           {showResponse && (

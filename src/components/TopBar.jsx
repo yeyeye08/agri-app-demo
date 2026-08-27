@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { MapPin, ArrowLeft, Type } from 'lucide-react'
+import { MapPin, ArrowLeft, Type, Mountain } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { userInfo } from '../data/mockData'
 
@@ -22,6 +22,10 @@ export default function TopBar({ title, showBack = false, transparent = false })
             <div className="flex items-center gap-1 text-brand-700">
               <MapPin className="w-5 h-5" />
               <span className="font-medium">{userInfo.locationShort}</span>
+              <span className="flex items-center gap-0.5 text-xs text-gray-500 ml-1">
+                <Mountain className="w-3.5 h-3.5" />
+                {userInfo.altitude}m
+              </span>
             </div>
           )}
         </div>

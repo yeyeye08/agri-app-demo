@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Volume2, ChevronRight, X, Wind, Droplets, ThermometerSun, CloudRain } from 'lucide-react'
-import { weatherData } from '../data/mockData'
+import { Volume2, ChevronRight, X, Wind, Droplets, ThermometerSun, CloudRain, Mountain } from 'lucide-react'
+import { weatherData, userInfo, getAltitudeAdvice } from '../data/mockData'
 import { speak, stopSpeak } from '../utils/speech'
 
 const weatherIcons = {
@@ -29,6 +29,7 @@ export default function Weather() {
 
   const today = weatherData.today
   const { forecast, alerts, speechText } = weatherData
+  const altitudeInfo = getAltitudeAdvice(userInfo.altitude)
 
   const handleSpeak = () => {
     if (speaking) {
@@ -147,6 +148,31 @@ export default function Weather() {
               <p className="font-bold text-lg">{today.rainProb}%</p>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* 海拔与地势提示 */}
+      <div className="card-pad bg-blue-50/50 border-blue-200/50 border mt-6">
+        <div className="flex items-center gap-3 mb-3">
+          <Mountain className="w-7 h-7 text-blue-600" />
+          <div>
+            <h2 className="text-lg font-bold text-gray-800">您地块的海拔：{userInfo.altitude}米</h2>
+            <p className="text-sm text-gray-600">{altitudeInfo.name}（{altitudeInfo.range}）- {altitudeInfo.desc}</p>
+          </div>
+        </div>
+        <div className="mt-3 pt-3 border-t border-blue-100">
+          <p className="font-medium text-gray-700 mb-2">📌 本地海拔农事提示：</p>
+          <ul className="space-y-1.5">
+            {altitudeInfo.advice.map((tip, i) => (
+              <li key={i} className="flex items-start gap-2 text-gray-700">
+                <span className="text-blue-500 mt-0.5">•</span>
+                <span>{tip}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-3 pt-3 border-t border-blue-100">
+          <p className="text-sm text-gray-600">适合种植：<span className="font-medium text-blue-700">{altitudeInfo.suitableCrops.join('、')}</span></p>
         </div>
       </div>
 
